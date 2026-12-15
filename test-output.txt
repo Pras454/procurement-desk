@@ -1,0 +1,65 @@
+contract 0xE9d439ACBd6Cb5c5ffFe1b28197cc8B10AA38454
+total before 0
+create_bid tx 0x12a125c42b7287487101339bec1f81cda30bbd05469e0d43e7e4dfc78076d4ea
+create_bid tx 0xaea0657b3a3f9a2ba34e82756ae838b6ceb96eaa249509b4ba2975b789a866c1
+create_bid tx 0x215befd0404dc342a7057afd1190711653b914c7f19be95f1ce59ad20d8a9422
+create_bid tx 0xf8bf45ce351462c79c000e7662f1a8c5c4f37136d4aad676ab05ba0885a312df
+create_bid tx 0x631a6a83a32a3ad36124242631aae6889674b4faf03e4f6630eb3f4f56e66371
+add_evidence tx 0x9c3a8574b68cfa6857cd98c4bb06af37d677520bd4b7c940ce6120df864b1ed6
+add_evidence tx 0xfd118c31e55da090633c6fb135ab0ee915ea84c62f71f195f5ff038c7bdce9b9
+add_evidence tx 0xd57371b51010e65a28f070cfb1aa037aaf01839946b090443656caaf0b60582d
+resolve_bid tx 0x641ac767b0c268f16cba41eba328858d4ac250bbd3f4dc91e22f4021726fb81f
+case0 {
+  evidence_url: 'https://pras454.github.io/procurement-desk/evidence/bid-award.json',
+  rules_url: 'https://pras454.github.io/procurement-desk/evidence/tender-requirements.json',
+  status: 'resolved',
+  tender: 'Office laptops tender Lot 1',
+  type: 'equipment',
+  verdict: 'award_contract'
+}
+PASS case0 expected award_contract got award_contract
+resolve_bid tx 0x9462b05a13cd1ac996f571b79dc251498c05ba6a2e5e0c1bd72954b084e461d3
+case1 {
+  evidence_url: 'https://pras454.github.io/procurement-desk/evidence/bid-shortlist.json',
+  rules_url: 'https://pras454.github.io/procurement-desk/evidence/tender-requirements.json',
+  status: 'resolved',
+  tender: 'Office laptops tender Lot 2',
+  type: 'equipment',
+  verdict: 'shortlist_bid'
+}
+PASS case1 expected shortlist_bid got shortlist_bid
+resolve_bid tx 0x5988e8ac2e55797805e1899b13dcc30f6619b80fbc08b559a4c861f84d83d49f
+case2 {
+  evidence_url: 'https://pras454.github.io/procurement-desk/evidence/bid-reject.json',
+  rules_url: 'https://pras454.github.io/procurement-desk/evidence/tender-requirements.json',
+  status: 'resolved',
+  tender: 'Office laptops tender Lot 3',
+  type: 'equipment',
+  verdict: 'reject_bid'
+}
+PASS case2 expected reject_bid got reject_bid
+resolve_bid tx 0x2f391afeae5651de5948ed9aaf5ba450d5efe38d5849dad0bb439fb3f5f5ab07
+case3 {
+  evidence_url: '',
+  rules_url: 'https://pras454.github.io/procurement-desk/evidence/tender-requirements.json',
+  status: 'resolved',
+  tender: 'Bid with no document',
+  type: 'services',
+  verdict: 'inconclusive'
+}
+PASS case3 expected inconclusive got inconclusive
+cancel_bid tx 0xdc276f71a0b31457c340c8d7fbb39a80c2d9b105bbeb337223a15f0d0d7c2070
+case4 {
+  evidence_url: '',
+  rules_url: 'https://pras454.github.io/procurement-desk/evidence/tender-requirements.json',
+  status: 'cancelled',
+  tender: 'Withdrawn consulting bid',
+  type: 'consulting',
+  verdict: ''
+}
+PASS case4 expected cancelled got cancelled
+percent case0 100
+percent case1 50
+percent case2 0
+percent case3 0
+total after 5
